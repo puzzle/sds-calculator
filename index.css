@@ -137,7 +137,7 @@ input {
 
 .questions {
   display: grid;
-  gap: 10px;
+  gap: 12px;
   margin-top: 10px;
 }
 
@@ -162,7 +162,7 @@ input {
   width: 30px;
   height: 30px;
   min-height: 30px;
-  margin-top: 11px;
+  margin-top: calc(11px + (1.25em - 30px) / 2);
   border: 1px solid var(--line);
   border-radius: 999px;
   display: grid;
@@ -173,7 +173,7 @@ input {
 .question-card__dimension,
 .question-card__question {
   padding: 10px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   line-height: 1.25;
 }
@@ -336,8 +336,8 @@ input {
 
   .question-card {
     grid-template-columns: 40px 1fr;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line);
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
   }
 
   .question-card__dimension,
@@ -349,12 +349,27 @@ input {
   .question-card__answers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .question-card__index {
+    width: auto;
+    height: auto;
+    min-height: 0;
+    margin-top: 0;
+    border-radius: var(--radius);
+  }
+
+  .question-card__dimension {
+    min-height: 0;
+  }
+
+  .software-name {
+    margin-left: 0;
+  }
 }
 
 @media (max-width: 560px) {
-  .sheet__logo,
-  .sheet__divider {
-    display: none;
+  .sheet__header {
+    align-items: center;
   }
 
   .sheet__title {
@@ -362,14 +377,13 @@ input {
   }
 
   .question-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: 30px 1fr;
   }
 
-  .question-card__index,
   .question-card__dimension,
   .question-card__question,
   .question-card__answers {
-    grid-column: 1;
+    grid-column: 2;
   }
 
   .score {
